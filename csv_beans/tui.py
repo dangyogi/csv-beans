@@ -14,6 +14,7 @@ def run():
     parser.add_argument("--test", "-t", action="store_true", default=False)
     args = parser.parse_args()
 
+    tui.init_logging()      # before loading, so the load is logged too
     database.load_database(exclusive=not args.test)
     tui.start(database.Tables, menu_screen(action.Actions, title="Action Menu"), testing=args.test)
 
