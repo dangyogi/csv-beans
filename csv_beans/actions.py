@@ -1,17 +1,10 @@
 # actions.py
 
-from functools import partial
 import logging
-import os
 
 from csv_app.action import *
-from csv_app.report import dump_table
 from tui_app.tui import get_app
-from tui_app.table_screen import table_screen
 from tui_app.row_screen import row_screen
-from tui_app.run_program import git_commit_push, print_file
-from tui_app.print_sheet import print_sheet
-from . import tables
 from .database import *
 from .cash_balance import cash_balance
 from .cash_swap import cash_swap
@@ -19,18 +12,6 @@ from .treasurer_report import treasurer_report
 
 
 logger = logging.getLogger('csv-beans.actions')
-
-def table(table_name, validate_fn=None, mark_run=True):
-    def run_table_screen(step, app):
-        if mark_run:
-            step.mark_run(app)
-        return table_screen(tables.Tables[table_name], back=app.screen, validate_fn=validate_fn)
-    return run_table_screen
-
-def stub(step, app):
-    logger.info(f"stub {step.name}")
-    app.set_changed()
-    return step.mark_run(app)
 
 def final_reset(step, app):
     logger.info(f"final_reset {step.name}")
@@ -43,53 +24,6 @@ def summer_reset(step, app):
     if cur_month == 5:  # summer month, no breakfast or meetings
         return final_reset(step, app)
     return stub(step, app)
-
-def save(step, app):
-    logger.info(f"save {step.name}")
-    step.mark_run(app)    # sets app.changed, run this first so mark is saved
-    if not app.testing:
-        save_database()
-    app.reset_changed()
-    return 'REFRESH'
-
-def lp_file(filename):
-    def lp(step, app):
-        print_file("~/Documents/" + filename)
-        return step.mark_run(app)
-    return lp
-
-def print_form(sheet, copies=1, mark_run=False):
-    def print_form_step_fn(step, app):
-        print_sheet(sheet, copies)
-        if mark_run:
-            return step.mark_run(app)
-        return None
-    return print_form_step_fn
-
-def git_commit(step, app):
-    def message_is(message):
-        db_filename = get_database_filename()
-        git_commit_push(message, [db_filename],
-                        partial(app.screen.show_message, attr=app.screen.default_pair),
-                        cwd=os.path.dirname(db_filename))   # git runs in the database's repo
-        return step.mark_run(app)
-    app.screen.ask_question("Commit message", message_is, "")
-    return None
-
-class ExitStep(Step):
-    def __init__(self, id, task, abort=False, ok_fn=None):
-        super().__init__(id, task, self.fn, ok_fn=ok_fn)
-        self.abort = abort
-
-    @property
-    def can_run(self):
-        return self.app.changed == self.abort
-
-    def fn(self, step, app):
-        if self.abort:
-            return "APP_ABORT"
-        return "APP_EXIT"
-
 
 def last_month_update(global_validate=None):
     return lambda step, app: \

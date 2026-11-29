@@ -52,7 +52,6 @@ def cash_balance(step, app):
     balance_no_starts = balance.copy()
 
     # Figure out the cash exchange:
-    starts = bills()
     for start in Starts.values():
         if start.detail == 'start':
             balance_no_starts -= start
