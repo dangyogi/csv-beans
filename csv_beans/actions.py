@@ -152,7 +152,7 @@ Step(206, Task2, stub, 204)
 Step(207, Task2, summer_reset, 202)
 
 # print new treasurer checklist
-Step(208, Task2, print_form("t_check_list", mark_run=True), 202, commits_task=True)
+Step(208, Task2, print_form("t_check_list"), 202, commits_task=True)
 
 # place treasurer checklist in month folder
 Note(209, Task2)
