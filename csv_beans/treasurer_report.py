@@ -13,6 +13,22 @@ from csv_app.report import *
 logger = logging.getLogger('csv-beans.treasurer_report')
 
 
+def grouped_accounts(accounts):
+    r'''accounts reordered so each section, category-within-section and type-within-category is
+    contiguous (itertools.groupby needs that), in order of first appearance.  Accounts keeps insertion
+    order (sort_on_save=False), so an account added later via the TUI lands at the end of the table.
+    '''
+    accounts = list(accounts)
+    levels = ("section", "category", "type")
+    first_seen = {}
+    for row in accounts:
+        for i in range(1, len(levels) + 1):
+            first_seen.setdefault(tuple(getattr(row, a) for a in levels[:i]), len(first_seen))
+    return sorted(accounts,     # stable: accounts within a type keep their order
+                  key=lambda row: tuple(first_seen[tuple(getattr(row, a) for a in levels[:i])]
+                                        for i in range(1, len(levels) + 1)))
+
+
 def _generate_report_data(cur_month, pdf=True, do_prints=False):
     r'''Shared logic to generate treasurer report data.
 
@@ -28,6 +44,8 @@ def _generate_report_data(cur_month, pdf=True, do_prints=False):
         index = Reconcile.last_date(end_date)   # index just past end_date
         index -= 1
         error_msg = f"{end_date.strftime('%b %d, %y')}, month end final balance not found in Reconcile"
+        if index < 0:                           # nothing on/before end_date ([-1] would be the LAST row)
+            raise ActionFailed(error_msg)
         recon = Reconcile[index]
         if recon.account == 'cash' and recon.detail == 'w/starts':
             return index, recon
@@ -52,7 +70,7 @@ def _generate_report_data(cur_month, pdf=True, do_prints=False):
     accounts = {}
     sections = []
     picks = {}  # 'expense, bf', expense, revenue, bf, cash flow, balance, bank, cash
-    for section, categories in groupby(Accounts.values(), key=attrgetter("section")):
+    for section, categories in groupby(grouped_accounts(Accounts.values()), key=attrgetter("section")):
         # "Cash Flow" and "Balance"
         if section is None:
             continue
