@@ -56,7 +56,8 @@ door tickets|start   |   0|20| 2|  2|  0|  0|   0
 cash        |minimums|   4|15| 6|  6| 12|  6|   0
 
 Pending
-date|account|detail|coin|b1|b5|b10|b20|b50|b100|donations
+date      |account       |detail       |coin|b1|b5|b10|b20|b50|b100|donations
+Dec 01, 26|meeting dinner|Steven, pizza|   0| 2| 1|  1|  1|  1|   0|        0
 
 Reconcile
 date      |account       |detail                  |coin| b1|b5|b10|b20|b50|b100|donations
@@ -220,7 +221,7 @@ Steps
  id|number|name                                           |state    |last_run           
   1|1     |Before Member Meeting (if new transactions)    |not-run  |                   
   2|2     |Create New Month Folder                        |committed|                   
-  3|3     |Day After Member Meeting                       |not-run  |                   
+  3|3     |Day After Member Meeting                       |committed|                   
   4|4     |Week Before Breakfast                          |not-run  |                   
   5|5     |Day After Breakfast                            |not-run  |                   
   6|6     |View/Edit Tables                               |not-run  |                   
@@ -245,13 +246,13 @@ Steps
 207|2.F   |Place new Petty Cash Record in Month Folder    |committed|04:12PM, Nov 29, 26
 208|2.G   |Print new Treasurer checklist                  |committed|04:12PM, Nov 29, 26
 209|2.G.1 |Place Treasurer checklist in Month Folder      |not-run  |                   
-301|3.A   |Record meeting dinner reimb as "meeting dinner"|not-run  |01:00PM, Nov 22, 26
-302|3.B   |place dinner reimb receipt in Month Folder     |not-run  |01:02PM, Nov 22, 26
-401|4.A   |Set aside door ticket sales, donation slip     |not-run  |03:36PM, Nov 13, 26
+301|3.A   |Record meeting dinner reimb as "meeting dinner"|committed|10:20AM, Dec 10, 26
+302|3.B   |place dinner reimb receipt in Month Folder     |committed|10:24AM, Dec 10, 26
+401|4.A   |Set aside door ticket sales, donation slip     |run      |10:37AM, Dec 10, 26
 402|4.A.1 |20x1, 2x5, 2x10 = 50                           |not-run  |                   
-403|4.B   |Set aside 50/50 ticket sales, donation slip    |not-run  |03:44PM, Nov 13, 26
+403|4.B   |Set aside 50/50 ticket sales, donation slip    |run      |10:37AM, Dec 10, 26
 404|4.B.1 |10x1, 2x5, 2x10 = 40                           |not-run  |                   
-405|4.C   |Place calculator in briefcase                  |not-run  |03:46PM, Nov 13, 26
+405|4.C   |Place calculator in briefcase                  |run      |10:37AM, Dec 10, 26
 406|4.D   |Get receipts from shoppers                     |not-run  |01:03PM, Nov 22, 26
 407|4.E   |Compare receipts with P.O.s                    |not-run  |01:03PM, Nov 22, 26
 408|4.E.1 |note differences on P.O.                       |not-run  |                   
@@ -287,7 +288,7 @@ Steps
 703|7.C   |50/50 Ticket Sales                             |not-run  |                   
 704|7.D   |Donations                                      |not-run  |                   
 705|7.E   |Receipts                                       |not-run  |                   
-801|8.A   |Save database                                  |rerun    |04:13PM, Nov 29, 26
+801|8.A   |Save database                                  |rerun    |10:38AM, Dec 10, 26
 802|8.B   |git commit/push                                |not-run  |                   
 803|8.C   |Exit                                           |not-run  |                   
 804|8.D   |Abort                                          |not-run  |                   
