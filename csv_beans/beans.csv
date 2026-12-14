@@ -20,7 +20,7 @@ month|year|start_date|end_date  |tickets_claimed
     4|2026|Apr 04, 26|Apr 30, 26|             36
     5|2026|May 01, 26|Oct 31, 26|               
    11|2026|Nov 01, 26|Nov 30, 26|             65
-   12|2026|Dec 01, 26|Dec 31, 26|               
+   12|2026|Dec 01, 26|Dec 31, 26|             50
 
 Globals
 name             |int|decimal
@@ -56,8 +56,21 @@ door tickets|start   |   0|20| 2|  2|  0|  0|   0
 cash        |minimums|   4|15| 6|  6| 12|  6|   0
 
 Pending
-date      |account       |detail       |coin|b1|b5|b10|b20|b50|b100|donations
-Dec 01, 26|meeting dinner|Steven, pizza|   0| 2| 1|  1|  1|  1|   0|        0
+date      |account       |detail           |coin|b1|b5|b10|b20|b50|b100|donations
+Dec 01, 26|meeting dinner|Steven, pizza    |   0| 2| 1|  1|  1|  1|   0|        0
+Dec 11, 26|bf supplies   |Steven, PO 26122G|   0| 2| 0|  0|  1|  0|   0|        0
+Dec 11, 26|bf supplies   |Steven, PO 26122W|0.05| 2| 1|  1|  0|  0|   0|        0
+Dec 11, 26|bf supplies   |Steven, PO 26122S|0.45| 4| 1|  0|  2|  0|   1|        0
+Dec 11, 26|adv tickets   |Bruce            |   0| 0| 0|  1|  0|  0|   0|        0
+Dec 11, 26|adv tickets   |Steven           |   0| 0| 1|  0|  0|  0|   0|        0
+Dec 11, 26|adv tickets   |Marvin           |   0| 0| 7|  0|  3|  0|   0|        0
+Dec 12, 26|door tickets  |w/starts         |   0|11| 1|  3|  1|  0|   1|        2
+Dec 12, 26|50/50         |w/start          |   0| 3|12|  4|  0|  0|   0|       35
+Dec 14, 26|Xmas donation |Liam             |   0| 0| 0|  0|  0|  0|   1|        0
+Dec 14, 26|Xmas donation |Scott            |   0| 0| 0|  0|  0|  0|   1|        0
+Dec 14, 26|Xmas donation |Brian            |   0| 0| 0|  0|  0|  0|   1|        0
+Dec 14, 26|Xmas donation |Labor of Love    |   0| 0| 0|  0|  0|  0|   2|        0
+Dec 14, 26|expense       |Janet            |   0| 0| 0|  0|  0|  0|   1|        0
 
 Reconcile
 date      |account       |detail                  |coin| b1|b5|b10|b20|b50|b100|donations
@@ -222,7 +235,7 @@ Steps
   1|1     |Before Member Meeting (if new transactions)    |not-run  |                   
   2|2     |Create New Month Folder                        |committed|                   
   3|3     |Day After Member Meeting                       |committed|                   
-  4|4     |Week Before Breakfast                          |not-run  |                   
+  4|4     |Week Before Breakfast                          |committed|                   
   5|5     |Day After Breakfast                            |not-run  |                   
   6|6     |View/Edit Tables                               |not-run  |                   
   7|7     |Print Forms                                    |not-run  |                   
@@ -248,25 +261,25 @@ Steps
 209|2.G.1 |Place Treasurer checklist in Month Folder      |not-run  |                   
 301|3.A   |Record meeting dinner reimb as "meeting dinner"|committed|10:20AM, Dec 10, 26
 302|3.B   |place dinner reimb receipt in Month Folder     |committed|10:24AM, Dec 10, 26
-401|4.A   |Set aside door ticket sales, donation slip     |run      |10:37AM, Dec 10, 26
+401|4.A   |Set aside door ticket sales, donation slip     |committed|10:37AM, Dec 10, 26
 402|4.A.1 |20x1, 2x5, 2x10 = 50                           |not-run  |                   
-403|4.B   |Set aside 50/50 ticket sales, donation slip    |run      |10:37AM, Dec 10, 26
+403|4.B   |Set aside 50/50 ticket sales, donation slip    |committed|10:37AM, Dec 10, 26
 404|4.B.1 |10x1, 2x5, 2x10 = 40                           |not-run  |                   
-405|4.C   |Place calculator in briefcase                  |run      |10:37AM, Dec 10, 26
-406|4.D   |Get receipts from shoppers                     |not-run  |01:03PM, Nov 22, 26
-407|4.E   |Compare receipts with P.O.s                    |not-run  |01:03PM, Nov 22, 26
+405|4.C   |Place calculator in briefcase                  |committed|10:37AM, Dec 10, 26
+406|4.D   |Get receipts from shoppers                     |committed|10:19AM, Dec 14, 26
+407|4.E   |Compare receipts with P.O.s                    |committed|10:19AM, Dec 14, 26
 408|4.E.1 |note differences on P.O.                       |not-run  |                   
-409|4.F   |Issue reimbs with attached receipt and P.O.    |not-run  |01:03PM, Nov 22, 26
-410|4.G   |Staple reimb receipt to P.O. and receipt       |not-run  |01:03PM, Nov 22, 26
-411|4.H   |Record reimbs as "Sam's card", "bf supplies",  |not-run  |01:03PM, Nov 22, 26
+409|4.F   |Issue reimbs with attached receipt and P.O.    |committed|10:20AM, Dec 14, 26
+410|4.G   |Staple reimb receipt to P.O. and receipt       |committed|10:20AM, Dec 14, 26
+411|4.H   |Record reimbs as "Sam's card", "bf supplies",  |committed|10:20AM, Dec 14, 26
 412|4.H.1 |"expense, bf" (w/detail)                       |not-run  |                   
-413|4.I   |place stapled reimbs in Month Folder           |not-run  |01:10PM, Nov 22, 26
-501|5.A   |Remove calculator from briefcase               |not-run  |01:11PM, Nov 22, 26
-502|5.B   |Record tickets claimed                         |not-run  |01:11PM, Nov 22, 26
-503|5.C   |Count revenue cash                             |not-run  |01:22PM, Nov 22, 26
-504|5.D   |Record breakfast revenue as "adv tickets",     |not-run  |01:22PM, Nov 22, 26
+413|4.I   |place stapled reimbs in Month Folder           |committed|10:25AM, Dec 14, 26
+501|5.A   |Remove calculator from briefcase               |run      |10:28AM, Dec 14, 26
+502|5.B   |Record tickets claimed                         |run      |10:28AM, Dec 14, 26
+503|5.C   |Count revenue cash                             |run      |10:32AM, Dec 14, 26
+504|5.D   |Record breakfast revenue as "adv tickets",     |run      |10:32AM, Dec 14, 26
 505|5.D.1 |"door tickets", "50/50" & "bf donations"       |not-run  |                   
-506|5.E   |Place slips in Month Folder                    |not-run  |01:37PM, Nov 22, 26
+506|5.E   |Place slips in Month Folder                    |run      |11:11AM, Dec 14, 26
 507|5.F   |Update Reconcile                               |not-run  |01:37PM, Nov 22, 26
 508|5.G   |Run cash balance                               |not-run  |01:56PM, Nov 22, 26
 509|5.H   |Count Cash, compare to "cash w/starts"         |not-run  |01:56PM, Nov 22, 26
@@ -288,8 +301,8 @@ Steps
 703|7.C   |50/50 Ticket Sales                             |not-run  |                   
 704|7.D   |Donations                                      |not-run  |                   
 705|7.E   |Receipts                                       |not-run  |                   
-801|8.A   |Save database                                  |rerun    |10:38AM, Dec 10, 26
-802|8.B   |git commit/push                                |not-run  |                   
+801|8.A   |Save database                                  |rerun    |11:15AM, Dec 14, 26
+802|8.B   |git commit/push                                |not-run  |10:39AM, Dec 10, 26
 803|8.C   |Exit                                           |not-run  |                   
 804|8.D   |Abort                                          |not-run  |                   
 
